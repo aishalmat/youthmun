@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Youth Diplomacy Lab</title>
+  <meta name="description" content="A youth-led diplomacy and Model UN practice platform." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b2f;
+      --muted:#9fb0d0;
+      --text:#e7eefc;
+      --accent:#6aa9ff;
+      --accent2:#7cf0c5;
+      --danger:#ff6b6b;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(106,169,255,.15), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(124,240,197,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:16px 18px;}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(106,169,255,.9), rgba(124,240,197,.85));
+      box-shadow: var(--shadow);
+    }
+    .navlinks{
+      display:flex; flex-wrap:wrap; gap:10px;
+      font-size:14px; color:var(--muted);
+    }
+    .chip{
+      padding:8px 10px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .chip:hover{border-color:rgba(106,169,255,.35); color:var(--text)}
+    .hero{
+      padding:40px 18px 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr;}
+    }
+    .card{
+      background: rgba(17,27,47,.7);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card.pad{padding:18px;}
+    h1{margin:0 0 10px; font-size:38px; line-height:1.1;}
+    .sub{color:var(--muted); font-size:15px; margin:0 0 18px;}
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap;}
+    button{
+      appearance:none; border:0; cursor:pointer;
+      border-radius: 14px;
+      padding:10px 12px;
+      font-weight:600;
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--border);
+    }
+    button.primary{
+      background: linear-gradient(135deg, rgba(106,169,255,.95), rgba(106,169,255,.55));
+      border-color: rgba(106,169,255,.55);
+    }
+    button.secondary{
+      background: linear-gradient(135deg, rgba(124,240,197,.85), rgba(124,240,197,.35));
+      border-color: rgba(124,240,197,.45);
+      color:#062018;
+    }
+    button:hover{transform: translateY(-1px);}
+    .kpi{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+      margin-top:14px;
+    }
+    .kpi .mini{
+      padding:12px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .mini b{display:block; font-size:18px;}
+    .mini span{color:var(--muted); font-size:12px;}
+    .section{padding:18px;}
+    .section h2{margin:0 0 10px; font-size:20px;}
+    .section p{margin:0; color:var(--muted); font-size:14px;}
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top:12px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr;} }
+    .item{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .item h3{margin:0 0 6px; font-size:15px;}
+    .item p{margin:0; color:var(--muted); font-size:13px;}
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .two-col{grid-template-columns:1fr;} }
+    .searchrow{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;
+    }
+    input, textarea, select{
+      width:100%;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding:10px 12px;
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:120px; resize:vertical;}
+    .row{display:flex; gap:10px; align-items:center;}
+    .row > *{flex:1}
+    .muted{color:var(--muted)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      color:var(--muted);
+      font-size:12px;
+      margin-right:8px;
+    }
+    .countrylist{
+      display:grid; gap:10px;
+      grid-template-columns: repeat(2, 1fr);
+      margin-top:12px;
+    }
+    @media (max-width: 900px){ .countrylist{grid-template-columns:1fr;} }
+    .country{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      display:flex; justify-content:space-between; gap:10px;
+    }
+    .country small{display:block; color:var(--muted)}
+    .country .meta{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+    .tag{
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+    .dialog{
+      position:fixed; inset:0; display:none; place-items:center;
+      background: rgba(0,0,0,.55);
+      padding:18px;
+      z-index:50;
+    }
+    .dialog.open{display:grid;}
+    .modal{
+      width:min(860px, 100%);
+      border-radius: 20px;
+      border:1px solid var(--border);
+      background: rgba(17,27,47,.95);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal header{
+      position:unset;
+      background: rgba(255,255,255,.03);
+      border-bottom:1px solid var(--border);
+    }
+    .modal .content{padding:16px 18px;}
+    .modal h3{margin:0 0 6px;}
+    .modal ul{margin:10px 0 0 18px; color:var(--muted)}
+    .closebtn{background: rgba(255,255,255,.06);}
+    .list{
+      display:grid; gap:10px; margin-top:10px;
+    }
+    .post{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .post .top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+    .post b{font-size:14px;}
+    .post time{font-size:12px; color:var(--muted)}
+    footer{
+      padding:26px 18px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      margin-top:18px;
+    }
+    .fine{font-size:12px; color:var(--muted);}
+    .warn{color:var(--danger)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand" onclick="scrollToId('home')" style="cursor:pointer">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div>Youth Diplomacy Lab</div>
+          <div class="fine">Model UN practice • Global literacy • Negotiation</div>
+        </div>
+      </div>
+      <nav class="navlinks">
+        <a class="chip" href="#learn">Learn</a>
+        <a class="chip" href="#countries">Represent</a>
+        <a class="chip" href="#debate">Debate</a>
+        <a class="chip" href="#voices">Youth Voices</a>
+        <a class="chip" href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="wrap hero-grid">
+      <section class="card pad">
+        <h1>Practice diplomacy like it’s real.</h1>
+        <p class="sub">
+          Learn core IR concepts, represent a country, and write position statements in structured simulations.
+          Built for students who want to think like diplomats, not just watch headlines.
+        </p>
+        <div class="cta-row">
+          <button class="primary" onclick="scrollToId('debate')">Start a Simulation</button>
+          <button onclick="scrollToId('countries')">Pick a Country</button>
+          <button class="secondary" onclick="scrollToId('voices')">Publish an Op-Ed</button>
+        </div>
+        <div class="kpi">
+          <div class="mini"><b id="kpiStatements">0</b><span>Position statements submitted</span></div>
+          <div class="mini"><b id="kpiPosts">0</b><span>Youth Voices posts</span></div>
+          <div class="mini"><b>6</b><span>Core lessons included</span></div>
+        </div>
+      </section>
+
+      <aside class="card pad">
+        <h2 style="margin:0 0 10px;">Today’s challenge</h2>
+        <p class="muted" style="margin:0 0 14px;">
+          Can you propose a compromise that protects civilians, respects sovereignty, and is politically feasible?
+        </p>
+        <div class="item">
+          <h3>Mini Prompt</h3>
+          <p>
+            Pick one country below, then write a 150–250 word position on a water-security crisis.
+            Include: (1) your national interest, (2) one concession, (3) one red line.
+          </p>
+        </div>
+        <div class="searchrow">
+          <select id="quickCountry"></select>
+          <button onclick="openCountryFromQuick()">Open Brief</button>
+        </div>
+        <p class="fine" style="margin-top:10px;">
+          Tip: Strong diplomacy is “interests + constraints,” not just opinions.
+        </p>
+      </aside>
+    </div>
+
+    <div class="wrap card section" style="margin-top:18px;">
+      <h2>How the platform works</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>1) Learn the basics</h3>
+          <p>Short modules on diplomacy, power, alliances, sanctions, humanitarian law, and negotiation.</p>
+        </div>
+        <div class="item">
+          <h3>2) Represent a country</h3>
+          <p>Use a country brief to identify national interests, allies/rivals, and policy priorities.</p>
+        </div>
+        <div class="item">
+          <h3>3) Debate with structure</h3>
+          <p>Simulations have rules and outcomes: pass a resolution, propose a deal, or draft a ceasefire framework.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="learn" class="wrap">
+    <div class="card section">
+      <h2>Learn Diplomacy</h2>
+      <p>Quick lessons designed for students. Each lesson ends with a question you can use in debates.</p>
+
+      <div class="grid" id="lessonGrid"></div>
+    </div>
+  </section>
+
+  <section id="countries" class="wrap">
+    <div class="card section">
+      <div class="row">
+        <div>
+          <h2>Represent a Country</h2>
+          <p>Choose a country to open a short brief. Filter by region or keyword.</p>
+        </div>
+        <div>
+          <input id="countrySearch" placeholder="Search countries (e.g., Turkey, sanctions, energy, ASEAN)..." />
+        </div>
+      </div>
+
+      <div class="countrylist" id="countryList"></div>
+      <p class="fine" style="margin-top:12px;">
+        Briefs are intentionally short. Your job is to expand them with credible sources later.
+      </p>
+    </div>
+  </section>
+
+  <section id="debate" class="wrap">
+    <div class="card section">
+      <h2>Simulations (Debate)</h2>
+      <p>Pick a scenario, represent a role, and submit a structured position statement. Stored only on your device.</p>
+
+      <div class="two-col" style="margin-top:12px;">
+        <div class="item">
+          <h3>Write a position statement</h3>
+          <label class="fine">Scenario</label>
+          <select id="scenarioSelect"></select>
+
+          <div style="height:10px"></div>
+
+          <label class="fine">Role (Country / Actor)</label>
+          <select id="roleSelect"></select>
+
+          <div style="height:10px"></div>
+
+          <div class="row">
+            <div>
+              <label class="fine">Your name (optional)</label>
+              <input id="authorName" placeholder="e.g., Aisha" />
+            </div>
+            <div>
+              <label class="fine">Stance</label>
+              <select id="stance">
+                <option value="Support">Support</option>
+                <option value="Oppose">Oppose</option>
+                <option value="Conditional">Conditional / Mixed</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <label class="fine">Statement (150–300 words recommended)</label>
+          <textarea id="statementText" placeholder="Include: national interest, proposed solution, one concession, one red line."></textarea>
+
+          <div class="cta-row" style="margin-top:10px;">
+            <button class="primary" onclick="submitStatement()">Submit</button>
+            <button onclick="clearStatement()">Clear</button>
+          </div>
+
+          <p class="fine" style="margin-top:10px;">
+            Quality checklist: interest → constraints → proposal → concession → red line → tone.
+          </p>
+        </div>
+
+        <div class="item">
+          <h3>Scenario brief</h3>
+          <div id="scenarioBrief" class="muted"></div>
+          <div style="height:10px"></div>
+          <div class="pill">Rules: respectful</div>
+          <div class="pill">No hate or harassment</div>
+          <div class="pill">Evidence-based</div>
+
+          <div class="list" id="statementList" aria-live="polite"></div>
+          <button style="margin-top:10px" onclick="clearAllStatements()">
+            Clear all statements (this device)
+          </button>
+          <p class="fine warn" id="clearWarn" style="display:none; margin-top:8px;">
+            Cleared. (This cannot be undone.)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" class="wrap">
+    <div class="card section">
+      <h2>Youth Voices (Op-Ed)</h2>
+      <p>Publish a short op-ed (200–500 words). Stored only on your device, so it works offline.</p>
+
+      <div class="two-col" style="margin-top:12px;">
+        <div class="item">
+          <h3>Publish a post</h3>
+          <label class="fine">Title</label>
+          <input id="postTitle" placeholder="e.g., Why sanctions sometimes fail" />
+
+          <div style="height:10px"></div>
+
+          <label class="fine">Topic</label>
+          <select id="postTopic">
+            <option>Conflict & Security</option>
+            <option>Humanitarian & Refugees</option>
+            <option>Trade & Development</option>
+            <option>Climate & Water</option>
+            <option>Human Rights</option>
+            <option>Diplomacy & Negotiation</option>
+          </select>
+
+          <div style="height:10px"></div>
+
+          <label class="fine">Author</label>
+          <input id="postAuthor" placeholder="e.g., Aisha" />
+
+          <div style="height:10px"></div>
+
+          <label class="fine">Post</label>
+          <textarea id="postBody" placeholder="Write clearly. Define the problem, explain trade-offs, propose a realistic policy idea."></textarea>
+
+          <div class="cta-row" style="margin-top:10px;">
+            <button class="secondary" onclick="publishPost()">Publish</button>
+            <button onclick="clearPostForm()">Clear</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>Latest posts</h3>
+          <input id="postSearch" placeholder="Search posts by keyword..." />
+          <div class="list" id="postList" aria-live="polite"></div>
+          <button style="margin-top:10px" onclick="clearAllPosts()">Clear all posts (this device)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="card section">
+      <h2>About</h2>
+      <p>
+        Youth Diplomacy Lab is a student-built platform for practicing the skills behind international relations:
+        perspective-taking, negotiation, evidence-based writing, and realistic policy design.
+      </p>
+      <div class="grid" style="margin-top:12px;">
+        <div class="item">
+          <h3>Suggested expansion</h3>
+          <p>Add real sources per country (UN, World Bank, ICJ, NGO reports) and cite them in every brief.</p>
+        </div>
+        <div class="item">
+          <h3>Club-friendly</h3>
+          <p>Use this site for weekly meetings: 10-min lesson + 20-min simulation + 10-min reflection.</p>
+        </div>
+        <div class="item">
+          <h3>Admissions-ready</h3>
+          <p>Document impact: number of participants, posts published, debate topics, and outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div><b>Youth Diplomacy Lab</b> — built as a student project.</div>
+      <div class="fine" style="margin-top:8px;">
+        Data is stored locally in your browser (localStorage). To make it public, deploy via GitHub Pages or Netlify and connect a real database later.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Country Modal -->
+  <div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-label="Country brief">
+    <div class="modal">
+      <header>
+        <div class="wrap nav" style="padding:12px 18px;">
+          <div class="brand" style="gap:10px;">
+            <div class="logo" aria-hidden="true" style="width:26px;height:26px;border-radius:10px"></div>
+            <div>
+              <div id="modalTitle" style="font-weight:800;">Country</div>
+              <div id="modalSubtitle" class="fine">Brief</div>
+            </div>
+          </div>
+          <button class="closebtn" onclick="closeDialog()">Close</button>
+        </div>
+      </header>
+      <div class="content">
+        <div id="modalBadges" style="margin-bottom:10px;"></div>
+        <div id="modalBody" class="muted"></div>
+        <div style="height:12px"></div>
+        <div class="item">
+          <h3 style="margin:0 0 6px;">Use this in your position statement</h3>
+          <ul id="modalChecklist"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ---------- Data ----------
+  const lessons = [
+    {
+      title: "Diplomacy 101: Interests vs Values",
+      body: "Diplomacy is often about national interests (security, economy, legitimacy) more than moral agreement. Good negotiators separate what they want from what they need.",
+      question: "What is your country’s top interest in this crisis, and what is it willing to trade to protect it?"
+    },
+    {
+      title: "Hard Power vs Soft Power",
+      body: "Hard power uses coercion (military, sanctions). Soft power uses attraction (culture, alliances, credibility). Most states mix both.",
+      question: "Which tool would be most credible for your country—and why?"
+    },
+    {
+      title: "Alliances and Security Dilemmas",
+      body: "States form alliances to feel safer, but rivals may feel threatened and react. This feedback loop can escalate conflict even when no one wants war.",
+      question: "How could your proposal reduce escalation risks for both sides?"
+    },
+    {
+      title: "Sanctions: When They Work (and Don’t)",
+      body: "Sanctions can pressure elites, but they can also hurt civilians, strengthen nationalism, or be bypassed. Design and enforcement matter.",
+      question: "What safeguards would you add to reduce civilian harm while keeping leverage?"
+    },
+    {
+      title: "Humanitarian Principles",
+      body: "Humanitarian action prioritizes humanity, neutrality, impartiality, and independence. Access, safety, and trust are constant constraints.",
+      question: "How will your plan protect civilians without becoming a tool of one side?"
+    },
+    {
+      title: "Negotiation Basics: BATNA + Red Lines",
+      body: "BATNA = best alternative to a negotiated agreement. Red lines are non-negotiables. Knowing both prevents unrealistic deals.",
+      question: "What is your BATNA, and what is your single most important red line?"
+    }
+  ];
+
+  const countries = [
+    {
+      name: "United States",
+      region: "North America",
+      tags: ["security", "alliances", "sanctions"],
+      interests: [
+        "Maintain alliance credibility and deterrence",
+        "Prevent regional escalation and protect global trade routes",
+        "Balance humanitarian obligations with domestic politics"
+      ],
+      constraints: [
+        "Congress/public opinion",
+        "Alliance commitments and reputational costs",
+        "Competing global priorities"
+      ],
+      positions: [
+        "Supports multilateral action with coalition partners",
+        "Uses sanctions and diplomacy; avoids open-ended commitments",
+        "Prioritizes protection of civilians and stability"
+      ]
+    },
+    {
+      name: "Turkey",
+      region: "Europe/Asia",
+      tags: ["security", "migration", "regional power"],
+      interests: [
+        "Border security and counterterror concerns",
+        "Regional influence and energy transit relevance",
+        "Managing refugee/migration pressure"
+      ],
+      constraints: [
+        "Economic pressures and inflation risk",
+        "Complex relations with NATO and regional neighbors",
+        "Domestic political sensitivities"
+      ],
+      positions: [
+        "Prefers negotiated settlements and controlled escalation",
+        "Balances relations with competing blocs",
+        "Strong focus on border stability and migration"
+      ]
+    },
+    {
+      name: "Brazil",
+      region: "South America",
+      tags: ["development", "multilateralism", "non-alignment"],
+      interests: [
+        "Strengthen multilateral institutions",
+        "Protect trade interests and food/energy stability",
+        "Promote development-focused diplomacy"
+      ],
+      constraints: [
+        "Economic exposure to commodity price shocks",
+        "Limited appetite for coercive measures",
+        "Regional leadership expectations"
+      ],
+      positions: [
+        "Supports diplomacy, mediation, and UN-led processes",
+        "Cautious about broad sanctions",
+        "Emphasizes civilian impact and global south perspectives"
+      ]
+    },
+    {
+      name: "Germany",
+      region: "Europe",
+      tags: ["alliances", "trade", "human rights"],
+      interests: [
+        "European security and alliance unity",
+        "Energy resilience and economic stability",
+        "Uphold rules-based order"
+      ],
+      constraints: [
+        "Energy/industrial constraints",
+        "Coalition politics and public debate",
+        "Legal and institutional processes"
+      ],
+      positions: [
+        "Supports coordinated EU/NATO diplomacy",
+        "Uses sanctions with humanitarian carve-outs",
+        "Invests in reconstruction and aid packages"
+      ]
+    },
+    {
+      name: "India",
+      region: "Asia",
+      tags: ["strategic autonomy", "trade", "security"],
+      interests: [
+        "Strategic autonomy and diversified partnerships",
+        "Energy security and stable trade flows",
+        "Regional stability and counterterror concerns"
+      ],
+      constraints: [
+        "Non-alignment tradition and domestic priorities",
+        "Border/security challenges",
+        "Large population vulnerability to price shocks"
+      ],
+      positions: [
+        "Prefers dialogue, de-escalation, and pragmatic deals",
+        "Avoids choosing sides publicly when possible",
+        "Supports humanitarian relief and development"
+      ]
+    },
+    {
+      name: "Kenya",
+      region: "Africa",
+      tags: ["UN peacekeeping", "development", "regional stability"],
+      interests: [
+        "Regional stability and prevention of spillover conflicts",
+        "Strengthen peacekeeping and mediation role",
+        "Protect development priorities"
+      ],
+      constraints: [
+        "Resource constraints",
+        "Security threats and regional tensions",
+        "Need for international financing"
+      ],
+      positions: [
+        "Supports UN-centric solutions and peace processes",
+        "Advocates humanitarian corridors and civilian protection",
+        "Focuses on practical, implementable resolutions"
+      ]
+    }
+  ];
+
+  const scenarios = [
+    {
+      id: "water",
+      title: "UNSC Simulation: Cross-Border Water Crisis",
+      brief:
+        "Two neighboring states share a major river. Upstream drought + new dam construction are reducing downstream water supply. Food prices are rising, protests are spreading, and armed groups are exploiting the chaos.\n\nGoal: Draft a resolution framework that reduces escalation, protects civilians, and sets a monitoring mechanism.",
+      roles: ["United States","Germany","India","Turkey","Brazil","Kenya","UN Humanitarian Office (OCHA)","World Bank"],
+      prompts: [
+        "Define your national interest in one sentence.",
+        "Propose one realistic policy action you can support.",
+        "Offer one concession.",
+        "State one red line."
+      ]
+    },
+    {
+      id: "refugees",
+      title: "Regional Summit: Refugee Resettlement and Burden-Sharing",
+      brief:
+        "A sudden conflict has displaced 2 million people. Neighboring countries are overwhelmed. Wealthier states support aid but disagree on resettlement numbers. NGOs warn about winter conditions and funding gaps.\n\nGoal: Negotiate a burden-sharing deal: funding + resettlement + border management + protection standards.",
+      roles: ["Germany","Turkey","United States","Kenya","UNHCR","International NGO Coalition","Host Country Government"],
+      prompts: [
+        "What can you commit (money, resettlement slots, logistics)?",
+        "What protections must be non-negotiable?",
+        "How will you address domestic political backlash?"
+      ]
+    },
+    {
+      id: "sanctions",
+      title: "Crisis Cabinet: Targeted Sanctions vs Humanitarian Harm",
+      brief:
+        "A regime is accused of severe human rights abuses. Some states demand broad sanctions; others warn sanctions will harm civilians and push the regime toward illicit financing.\n\nGoal: Design a sanctions package with safeguards and a clear off-ramp.",
+      roles: ["United States","Germany","India","Brazil","UN Human Rights Office","Humanitarian NGO","Regional Bloc Representative"],
+      prompts: [
+        "Which targets are legitimate and enforceable?",
+        "What humanitarian carve-outs are essential?",
+        "What conditions trigger suspension or escalation?"
+      ]
+    }
+  ];
+
+  // ---------- Storage Helpers ----------
+  const store = {
+    get(key, fallback){
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch { return fallback; }
+    },
+    set(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+  };
+
+  // ---------- Render: Lessons ----------
+  function renderLessons(){
+    const grid = document.getElementById("lessonGrid");
+    grid.innerHTML = "";
+    lessons.forEach((l) => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <h3>${escapeHtml(l.title)}</h3>
+        <p>${escapeHtml(l.body)}</p>
+        <p style="margin-top:10px;"><span class="pill">Reflection</span>
+          <span class="fine">${escapeHtml(l.question)}</span>
+        </p>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  // ---------- Render: Countries ----------
+  function renderCountries(filter=""){
+    const list = document.getElementById("countryList");
+    list.innerHTML = "";
+    const q = filter.trim().toLowerCase();
+
+    const filtered = countries.filter(c => {
+      const hay = [
+        c.name, c.region, ...c.tags, ...c.interests, ...c.constraints, ...c.positions
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+    if(filtered.length === 0){
+      list.innerHTML = `<div class="item"><h3>No matches</h3><p>Try a different keyword (region, issue, or country name).</p></div>`;
+      return;
+    }
+
+    filtered.forEach(c => {
+      const div = document.createElement("div");
+      div.className = "country";
+      div.innerHTML = `
+        <div>
+          <b>${escapeHtml(c.name)}</b>
+          <small>${escapeHtml(c.region)}</small>
+        </div>
+        <div class="meta">
+          ${c.tags.slice(0,3).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("")}
+          <button onclick="openCountry('${encodeURIComponent(c.name)}')">Open</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function openCountry(encodedName){
+    const name = decodeURIComponent(encodedName);
+    const c = countries.find(x => x.name === name);
+    if(!c) return;
+
+    document.getElementById("modalTitle").textContent = c.name;
+    document.getElementById("modalSubtitle").textContent = `Region: ${c.region}`;
+
+    const badges = [
+      `<span class="pill">Region: ${escapeHtml(c.region)}</span>`,
+      ...c.tags.map(t => `<span class="pill">${escapeHtml(t)}</span>`)
+    ].join("");
+    document.getElementById("modalBadges").innerHTML = badges;
+
+    const body = `
+      <div class="item">
+        <h3 style="margin:0 0 6px;">Key interests</h3>
+        <ul>${c.interests.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </div>
+      <div style="height:10px"></div>
+      <div class="item">
+        <h3 style="margin:0 0 6px;">Constraints</h3>
+        <ul>${c.constraints.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </div>
+      <div style="height:10px"></div>
+      <div class="item">
+        <h3 style="margin:0 0 6px;">Likely positions</h3>
+        <ul>${c.positions.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </div>
+    `;
+    document.getElementById("modalBody").innerHTML = body;
+
+    const checklist = [
+      "One-sentence national interest",
+      "One proposal you can defend publicly",
+      "One concession (trade-off)",
+      "One red line (non-negotiable)",
+      "Tone: firm but cooperative"
+    ];
+    const ul = document.getElementById("modalChecklist");
+    ul.innerHTML = checklist.map(x=>`<li>${escapeHtml(x)}</li>`).join("");
+
+    document.getElementById("dialog").classList.add("open");
+  }
+
+  function closeDialog(){
+    document.getElementById("dialog").classList.remove("open");
+  }
+
+  // ---------- Render: Scenarios ----------
+  function renderScenarios(){
+    const scenarioSelect = document.getElementById("scenarioSelect");
+    scenarioSelect.innerHTML = scenarios.map(s => `<option value="${s.id}">${escapeHtml(s.title)}</option>`).join("");
+
+    scenarioSelect.addEventListener("change", () => {
+      populateRoles(scenarioSelect.value);
+      renderScenarioBrief(scenarioSelect.value);
+      renderStatements();
+    });
+
+    populateRoles(scenarioSelect.value);
+    renderScenarioBrief(scenarioSelect.value);
+  }
+
+  function populateRoles(scenarioId){
+    const s = scenarios.find(x => x.id === scenarioId);
+    const roleSelect = document.getElementById("roleSelect");
+    roleSelect.innerHTML = (s?.roles ?? []).map(r => `<option>${escapeHtml(r)}</option>`).join("");
+  }
+
+  function renderScenarioBrief(scenarioId){
+    const s = scenarios.find(x => x.id === scenarioId);
+    const target = document.getElementById("scenarioBrief");
+    if(!s){ target.textContent = ""; return; }
+    target.innerHTML = `
+      <div class="item">
+        <p style="margin:0; white-space:pre-wrap;">${escapeHtml(s.brief)}</p>
+      </div>
+      <div style="height:10px"></div>
+      <div class="item">
+        <h3 style="margin:0 0 6px;">Prompts</h3>
+        <ul>${s.prompts.map(p=>`<li>${escapeHtml(p)}</li>`).join("")}</ul>
+      </div>
+    `;
+  }
+
+  // ---------- Statements ----------
+  function submitStatement(){
+    const scenarioId = document.getElementById("scenarioSelect").value;
+    const role = document.getElementById("roleSelect").value;
+    const author = document.getElementById("authorName").value.trim() || "Anonymous";
+    const stance = document.getElementById("stance").value;
+    const text = document.getElementById("statementText").value.trim();
+
+    if(text.length < 40){
+      alert("Please write a longer statement (at least ~40 characters).");
+      return;
+    }
+
+    const statements = store.get("ydl_statements", []);
+    statements.unshift({
+      id: cryptoId(),
+      scenarioId,
+      role,
+      author,
+      stance,
+      text,
+      ts: new Date().toISOString()
+    });
+    store.set("ydl_statements", statements);
+    document.getElementById("statementText").value = "";
+    renderStatements();
+    updateKPIs();
+  }
+
+  function renderStatements(){
+    const scenarioId = document.getElementById("scenarioSelect").value;
+    const list = document.getElementById("statementList");
+    const statements = store.get("ydl_statements", []).filter(s => s.scenarioId === scenarioId);
+
+    if(statements.length === 0){
+      list.innerHTML = `<div class="post"><div class="top"><b>No statements yet</b><time>Be the first.</time></div><p class="muted" style="margin:8px 0 0;">Submit a position statement to populate this feed.</p></div>`;
+      return;
+    }
+
+    list.innerHTML = statements.slice(0, 8).map(s => {
+      const when = new Date(s.ts);
+      return `
+        <div class="post">
+          <div class="top">
+            <b>${escapeHtml(s.role)} • ${escapeHtml(s.stance)}</b>
+            <time>${escapeHtml(when.toLocaleString())}</time>
+          </div>
+          <div class="fine">By ${escapeHtml(s.author)}</div>
+          <p class="muted" style="margin:8px 0 0; white-space:pre-wrap;">${escapeHtml(s.text)}</p>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function clearStatement(){
+    document.getElementById("statementText").value = "";
+  }
+
+  function clearAllStatements(){
+    store.set("ydl_statements", []);
+    document.getElementById("clearWarn").style.display = "block";
+    setTimeout(()=> document.getElementById("clearWarn").style.display="none", 1400);
+    renderStatements();
+    updateKPIs();
+  }
+
+  // ---------- Posts ----------
+  function publishPost(){
+    const title = document.getElementById("postTitle").value.trim();
+    const topic = document.getElementById("postTopic").value;
+    const author = document.getElementById("postAuthor").value.trim() || "Anonymous";
+    const body = document.getElementById("postBody").value.trim();
+
+    if(title.length < 5){ alert("Add a clearer title (at least 5 characters)."); return; }
+    if(body.length < 120){ alert("Write a longer post (at least ~120 characters)."); return; }
+
+    const posts = store.get("ydl_posts", []);
+    posts.unshift({
+      id: cryptoId(),
+      title, topic, author, body,
+      ts: new Date().toISOString()
+    });
+    store.set("ydl_posts", posts);
+    clearPostForm();
+    renderPosts();
+    updateKPIs();
+  }
+
+  function renderPosts(){
+    const list = document.getElementById("postList");
+    const q = (document.getElementById("postSearch").value || "").trim().toLowerCase();
+    const posts = store.get("ydl_posts", []);
+
+    const filtered = posts.filter(p => {
+      const hay = `${p.title} ${p.topic} ${p.author} ${p.body}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if(filtered.length === 0){
+      list.innerHTML = `<div class="post"><div class="top"><b>No posts found</b><time></time></div><p class="muted" style="margin:8px 0 0;">Publish an op-ed or adjust your search.</p></div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.slice(0, 10).map(p => {
+      const when = new Date(p.ts);
+      return `
+        <div class="post">
+          <div class="top">
+            <b>${escapeHtml(p.title)}</b>
+            <time>${escapeHtml(when.toLocaleString())}</time>
+          </div>
+          <div class="fine">${escapeHtml(p.topic)} • By ${escapeHtml(p.author)}</div>
+          <p class="muted" style="margin:8px 0 0; white-space:pre-wrap;">${escapeHtml(p.body)}</p>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function clearPostForm(){
+    document.getElementById("postTitle").value = "";
+    document.getElementById("postAuthor").value = "";
+    document.getElementById("postBody").value = "";
+  }
+
+  function clearAllPosts(){
+    store.set("ydl_posts", []);
+    renderPosts();
+    updateKPIs();
+  }
+
+  // ---------- Utilities ----------
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  function cryptoId(){
+    // Simple unique id generator
+    return Math.random().toString(16).slice(2) + Date.now().toString(16);
+  }
+
+  function updateKPIs(){
+    const statements = store.get("ydl_statements", []);
+    const posts = store.get("ydl_posts", []);
+    document.getElementById("kpiStatements").textContent = statements.length;
+    document.getElementById("kpiPosts").textContent = posts.length;
+  }
+
+  function fillQuickCountry(){
+    const sel = document.getElementById("quickCountry");
+    sel.innerHTML = countries.map(c => `<option value="${encodeURIComponent(c.name)}">${escapeHtml(c.name)}</option>`).join("");
+  }
+
+  function openCountryFromQuick(){
+    const v = document.getElementById("quickCountry").value;
+    openCountry(v);
+  }
+
+  // Close modal on backdrop click / ESC
+  document.getElementById("dialog").addEventListener("click", (e) => {
+    if(e.target.id === "dialog") closeDialog();
+  });
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") closeDialog();
+  });
+
+  // ---------- Init ----------
+  renderLessons();
+  renderCountries("");
+  renderScenarios();
+  fillQuickCountry();
+  renderStatements();
+  renderPosts();
+  updateKPIs();
+
+  document.getElementById("countrySearch").addEventListener("input", (e)=> renderCountries(e.target.value));
+  document.getElementById("postSearch").addEventListener("input", ()=> renderPosts());
+</script>
+</body>
+</html>
